@@ -2,8 +2,6 @@ name: Contratos (Plataforma de Contratación)
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "23 4 3 * *" # día 3 de cada mes
 
 permissions:
   contents: write

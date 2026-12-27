@@ -6,7 +6,7 @@ Convierte los PDFs de presupuestos que publica el [Ayuntamiento de Venta de Bañ
 
 **Fuente principal: [CONPREL](https://serviciostelematicosext.hacienda.gob.es/SGFAL/CONPREL) (Ministerio de Hacienda)**, con presupuestos y liquidaciones de todos los municipios desde 2002.
 
-1. **`scripts/conprel.py`** descarga la base de datos Access nacional de cada año y guarda solo las filas de Venta de Baños en `data/conprel/` (workflow *Datos de Hacienda*, el día 2 de cada mes).
+1. **`scripts/conprel.py`** descarga la base de datos Access nacional de cada año y guarda solo las filas de Venta de Baños en `data/conprel/` (workflow *Datos de Hacienda*, se lanza a mano).
 2. **`scripts/hacienda.py`** lo resume en `site/data/hacienda.json`: presupuesto inicial, definitivo y gasto real por capítulo, área, programa y partida.
 3. **`site/index.html`** es la web estática (Chart.js).
 
@@ -36,3 +36,13 @@ Añade sus URLs en `sources.json`. Ojo: el formato de los PDFs de 2022 (BOP) es 
 - [x] Remanente de tesorería 2015–2025
 - [ ] Deuda viva
 - [ ] Comparación con municipios similares
+
+## Actualizar los datos (manual)
+
+Nada se ejecuta solo. En GitHub → **Actions**, elige el workflow y pulsa **Run workflow**:
+
+1. **Datos de Hacienda (CONPREL)**: presupuestos, liquidaciones, remanente y comparativa (~25 min).
+2. **Contratos (Plataforma de Contratación)**: contratos y alertas (~50 min).
+
+Al terminar cualquiera de los dos, la web se republica sola. **Descargar, procesar y publicar** solo rehace la web.
+Para un año nuevo, añádelo a la lista `anio:` del workflow correspondiente.

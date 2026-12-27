@@ -7,8 +7,6 @@ on:
     workflows: ["Datos de Hacienda (CONPREL)", "Contratos (Plataforma de Contratación)"]
     types: [completed]
   workflow_dispatch:
-  schedule:
-    - cron: "17 6 1 * *" # día 1 de cada mes, por si el Ayuntamiento sube PDFs nuevos
 
 permissions:
   contents: read
